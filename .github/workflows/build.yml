@@ -37,7 +37,13 @@ jobs:
         run: |
           sed -i 's/minSdk flutter.minSdkVersion/minSdk 23/' android/app/build.gradle
           sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/' android/app/build.gradle
-          sed -i '/^dependencies {/a\    implementation "com.google.mlkit:text-recognition:16.0.0"' android/app/build.gradle
+          if ! grep -q 'com.google.mlkit:text-recognition' android/app/build.gradle; then
+            cat >> android/app/build.gradle <<'GRADLE'
+          dependencies {
+              implementation "com.google.mlkit:text-recognition:16.0.0"
+          }
+          GRADLE
+          fi
           echo "=== build.gradle deps ==="
           grep -E "minSdk|mlkit|dependencies" android/app/build.gradle
 
