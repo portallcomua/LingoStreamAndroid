@@ -99,7 +99,11 @@ class UpdateService {
         );
       }
 
-      final hasUpdate = _compareVersions(currentVersion, latestVersion) < 0;
+      final versionComparison = _compareVersions(currentVersion, latestVersion);
+      final latestBuild = int.tryParse(latestBuildNumber ?? '') ?? 0;
+      final currentBuild = int.tryParse(currentBuildNumber) ?? 0;
+      final hasUpdate = versionComparison < 0 ||
+          (versionComparison == 0 && latestBuild > currentBuild);
 
       return UpdateCheckResult(
         hasUpdate: hasUpdate,
